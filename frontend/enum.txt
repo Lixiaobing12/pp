@@ -1,0 +1,92 @@
+package enum
+
+// 通用状态
+type GeneralStatus string
+
+func (R GeneralStatus) String() string {
+	return string(R)
+}
+
+const (
+	GeneralStatusFailed  GeneralStatus = "-1" // 失败
+	GeneralStatusPending GeneralStatus = "0"  // 处理中
+	GeneralStatusSuc     GeneralStatus = "1"  // 成功
+)
+
+// 质押状态
+type StakeStatus string
+
+func (R StakeStatus) String() string {
+	return string(R)
+}
+
+const (
+	StakeStatusFailed  StakeStatus = "-1" // 失败
+	StakeStatusPending StakeStatus = "0"  // 质押中
+	StakeStatusStaking StakeStatus = "1"  // 已质押
+	StakeStatusRedeem  StakeStatus = "1"  // 已赎回
+)
+
+// 数据类型
+type DataType string
+
+func (R DataType) String() string {
+	return string(R)
+}
+
+const (
+	DataTypeSignInRewardContribute        DataType = "0"  // 签到奖励贡献值
+	DataTypeExchangeBoxConsumedContribute DataType = "1"  // 兑换黄金魔盒消耗贡献值
+	DataTypeExchangeBoxRewardPOS          DataType = "2"  // 兑换魔盒发放POS
+	DataTypeStakeConsumedFUST             DataType = "3"  // 链上质押消耗FUST
+	DataTypeReinvestStakeConsumedFUST     DataType = "4"  // 复投消耗FUST
+	DataTypeUnstakeRedeemFUST             DataType = "5"  // 解押赎回FUST
+	DataTypeUnstakeRewardContribute       DataType = "6"  // 到期解押奖励贡献值
+	DataTypeSwapBuyFUST                   DataType = "7"  // 购买FUST
+	DataTypeSwapSellFUST                  DataType = "8"  // 卖出FUST
+	DataTypeDepositRewardFUST             DataType = "9"  // 静态收益FUST
+	DataTypeTrendRewardFUST               DataType = "10" // 动态收益FUST
+	DataTypeDepositRewardPOS              DataType = "11" // 静态收益POS
+)
+
+// 数据类型
+type TokenSymbol string
+
+func (R TokenSymbol) String() string {
+	return string(R)
+}
+
+const (
+	TokenSymbolFUST       TokenSymbol = "0" // FUST
+	TokenSymbolPOS        TokenSymbol = "1" // POS
+	TokenSymbolContribute TokenSymbol = "2" // 贡献值
+)
+
+// 用户身份标识
+type UserIdentityStatus string
+
+func (R UserIdentityStatus) String() string {
+	return string(R)
+}
+
+const (
+	UserIdentityStatusBlackList UserIdentityStatus = "-1" // 黑名单用户
+	UserIdentityStatusCommon    UserIdentityStatus = "0"  // 普通用户
+	UserIdentityStatusWhiteList UserIdentityStatus = "1"  // 白名单用户
+)
+
+// 收益类型
+type RewardType string
+
+func (R RewardType) String() string {
+	return string(R)
+}
+
+const (
+	RewardTypeDeposit             RewardType = "0" // 静态收益
+	RewardTypeParent              RewardType = "1" // 被推荐收益
+	RewardTypeDirect              RewardType = "2" // 直推收益
+	RewardTypeIndirect            RewardType = "3" // 间推收益
+	RewardTypeTeamLevelDifference RewardType = "4" // 团队极差收益
+	RewardTypeTeamLevelSame       RewardType = "5" // 团队平级收益
+)

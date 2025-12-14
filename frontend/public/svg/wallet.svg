@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="transparent" viewBox="0 0 20 20">
+    <path fill="currentColor" fill-rule="evenodd" stroke="none"
+        d="M4.869 2.45a3.344 3.344 0 0 0-2.884 3.748l.892 6.839a3.344 3.344 0 0 0 3.748 2.883l8.91-1.161a3.344 3.344 0 0 0 2.884-3.748l-.891-6.839a3.344 3.344 0 0 0-3.748-2.884zm8.705 5.75a2.599 2.599 0 1 0 .672 5.155l.173-.023a2.599 2.599 0 0 0-.671-5.154z"
+        clip-rule="evenodd" opacity=".3"></path>
+    <path fill="currentColor" fill-rule="evenodd" stroke="none"
+        d="M4.686 2.681A3.856 3.856 0 0 0 .83 6.538v7.953a3.856 3.856 0 0 0 3.856 3.857H15.05a3.856 3.856 0 0 0 3.856-3.857V6.538A3.856 3.856 0 0 0 15.05 2.68zm8.797 6.026a1.808 1.808 0 0 0 0 3.615h1.205a1.808 1.808 0 0 0 0-3.615z"
+        clip-rule="evenodd"></path>
+    <rect width="3.013" height="1.808" x="12.584" y="9.61" stroke="inherit" stroke-width="1.808"
+        rx=".904"></rect>
+</svg>

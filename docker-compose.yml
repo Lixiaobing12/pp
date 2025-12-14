@@ -1,0 +1,65 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: poeidon-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend/logs:/var/log/frontend
+      - ./frontend/uploads:/app/uploads
+    networks:
+      - poeidon-app
+    depends_on:
+      - event
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  event:
+    build:
+      context: ./event
+      dockerfile: Dockerfile
+    container_name: poeidon-event
+    ports:
+      - "8000:8000" # 事件服务端口映射
+    volumes:
+      - ./event/logs:/app/logs
+      - ./event/data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - poeidon-app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+networks:
+  poeidon-app:
+    name: poeidon-app
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+          gateway: 172.20.0.1
+
+volumes:
+  postgres_data:
+    name: poeidon-postgres-data
+  redis_data:
+    name: poeidon-redis-data
